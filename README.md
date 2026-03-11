@@ -14,6 +14,7 @@
 
 ## Table of Contents
 
+- [Why?](#why)
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Usage Examples](#usage-examples)
@@ -27,6 +28,65 @@
 - [Building from Source](#building-from-source)
 - [Contributing](#contributing)
 - [License](#license)
+
+---
+
+## Why?
+
+Most security incidents in codebases don't come from sophisticated attacks — they come from small, careless mistakes that slip through code review unnoticed.
+
+### Accidentally committed a secret
+
+```java
+// Added for debugging, forgot to remove
+String apiKey = "sk-proj-abc123xyz456...";
+```
+
+Once pushed to a public repo, bots scrape it within seconds. ai-diff-guard catches this **before** you commit.
+
+### Disabled TLS verification "just for testing"
+
+```go
+// "Let me get it working first..."
+InsecureSkipVerify: true
+```
+
+Fine in dev, but if this line hides in a large PR and reaches production, it opens a man-in-the-middle attack vector. Reviewers can't catch everything line-by-line.
+
+### A PR that touches 50 files
+
+The changeset grew out of control. The reviewer opens it, sees 50 files and 2000 lines, and rubber-stamps an approval. ai-diff-guard flags this: *"Too many files changed — consider splitting."*
+
+### Someone modified auth or CI/CD config
+
+Changes to `auth/`, `security/`, `Jenkinsfile`, or `Dockerfile` can have global impact, but in a plain diff they look the same as editing a README. ai-diff-guard automatically flags sensitive paths as high-risk.
+
+### How it works
+
+```
+Write code → git add → git commit → ai-diff-guard scans automatically → blocks if high risk
+                                          ↑
+                                     This step is automatic
+                                     once you install the hook
+```
+
+It runs **15 local rules** against your diff — no network, no AI model, no waiting:
+
+| What it checks | How | Examples |
+|----------------|-----|---------|
+| Sensitive paths modified | File path glob | `auth/`, `crypto/`, `Dockerfile` |
+| Dangerous code added | Regex on `+` lines | Hardcoded passwords, `permitAll()`, `eval()` |
+| Change scale too large | Line/file count | Single file 300+ lines, 20+ files total |
+
+### What it is NOT
+
+It is **not** a SAST tool, not an AI code reviewer, and not a SonarQube replacement. Those do full-codebase static analysis. ai-diff-guard only looks at **what changed this time** — it's a lightweight guardrail before commit, like a highway barrier that catches you when you drift.
+
+### Who is it for?
+
+- **Solo developers** — install a pre-commit hook, prevent your own mistakes
+- **Small teams** — no dedicated security team? This covers the basics
+- **CI/CD pipelines** — auto-scan PRs, flag high-risk changes for reviewers
 
 ---
 
