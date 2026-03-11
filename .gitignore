@@ -1,0 +1,13 @@
+# Binary
+ai-diff-guard
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Test
+testdata/

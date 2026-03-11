@@ -1,0 +1,27 @@
+# .ai-diff-guard.yaml
+threshold: 70
+
+# Global ignore paths (these files skip all rule scanning)
+# ignore_paths:
+#   - "vendor/**"
+#   - "node_modules/**"
+#   - "**/*_test.go"
+#   - "**/*.min.js"
+
+# rules:
+#   # Disable a rule
+#   SEC_TODO_HACK:
+#     enabled: false
+#
+#   # Adjust score
+#   SEC_EMPTY_CATCH:
+#     score: 15
+#
+#   # Adjust threshold (ScaleRule)
+#   SCALE_FILE_TOO_LARGE:
+#     params:
+#       max_lines: 500
+#
+#   SCALE_TOO_MANY_FILES:
+#     params:
+#       max_files: 30
