@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/jfwang/ai-diff-guard/cmd"
+	"github.com/jeck5001/ai-diff-guard/cmd"
 )
 
 func main() {

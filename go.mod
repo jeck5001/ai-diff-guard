@@ -1,4 +1,4 @@
-module github.com/jfwang/ai-diff-guard
+module github.com/jeck5001/ai-diff-guard
 
 go 1.26.1
 

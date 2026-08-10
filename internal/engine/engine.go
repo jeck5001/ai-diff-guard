@@ -1,7 +1,7 @@
 package engine
 
 import (
-	"github.com/jfwang/ai-diff-guard/internal/diff"
+	"github.com/jeck5001/ai-diff-guard/internal/diff"
 )
 
 type Severity string

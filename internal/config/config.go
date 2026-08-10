@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/jfwang/ai-diff-guard/internal/engine"
+	"github.com/jeck5001/ai-diff-guard/internal/engine"
 	"gopkg.in/yaml.v3"
 )
 

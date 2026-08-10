@@ -6,7 +6,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/jfwang/ai-diff-guard/internal/rules"
+	"github.com/jeck5001/ai-diff-guard/internal/rules"
 	"github.com/spf13/cobra"
 )
 

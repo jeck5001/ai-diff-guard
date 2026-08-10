@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/jfwang/ai-diff-guard/internal/diff"
+	"github.com/jeck5001/ai-diff-guard/internal/diff"
 )
 
 func mustCompile(pattern string) *regexp.Regexp {

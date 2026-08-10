@@ -3,7 +3,7 @@ package rules
 import (
 	"regexp"
 
-	"github.com/jfwang/ai-diff-guard/internal/engine"
+	"github.com/jeck5001/ai-diff-guard/internal/engine"
 )
 
 func DefaultRules() []engine.Rule {

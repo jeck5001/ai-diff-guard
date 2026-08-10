@@ -6,11 +6,11 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/jfwang/ai-diff-guard/internal/config"
-	"github.com/jfwang/ai-diff-guard/internal/diff"
-	"github.com/jfwang/ai-diff-guard/internal/engine"
-	"github.com/jfwang/ai-diff-guard/internal/output"
-	"github.com/jfwang/ai-diff-guard/internal/rules"
+	"github.com/jeck5001/ai-diff-guard/internal/config"
+	"github.com/jeck5001/ai-diff-guard/internal/diff"
+	"github.com/jeck5001/ai-diff-guard/internal/engine"
+	"github.com/jeck5001/ai-diff-guard/internal/output"
+	"github.com/jeck5001/ai-diff-guard/internal/rules"
 	"github.com/spf13/cobra"
 )
 
